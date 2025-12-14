@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tailwind CSS - Quick Reference Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+    <style>
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .dark .glass-effect {
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .reference-table {
+            overflow-x: auto;
+        }
+        .reference-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .reference-table th {
+            background: #f3f4f6;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+            border-bottom: 2px solid #e5e7eb;
+        }
+        .dark .reference-table th {
+            background: #374151;
+            border-bottom-color: #4b5563;
+        }
+        .reference-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .dark .reference-table td {
+            border-bottom-color: #4b5563;
+        }
+        .reference-table tr:hover {
+            background: #f9fafb;
+        }
+        .dark .reference-table tr:hover {
+            background: #1f2937;
+        }
+        .code-inline {
+            background: #f3f4f6;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85em;
+        }
+        .dark .code-inline {
+            background: #374151;
+            color: #e5e7eb;
+        }
+    </style>
+</head>
+<body class="bg-white dark:bg-slate-900 text-gray-900 dark:text-white transition-colors duration-300">
+    <!-- Navigation -->
+    <nav class="fixed w-full top-0 z-50 glass-effect">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <a href="index.html" class="flex items-center space-x-2 hover:opacity-80 transition">
+                    <div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold">T</span>
+                    </div>
+                    <span class="text-xl font-bold gradient-text">Quick Ref</span>
+                </a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="index.html" class="hover:text-blue-500 transition text-sm">Main</a>
+                <a href="advanced.html" class="hover:text-blue-500 transition text-sm">Advanced</a>
+                <a href="examples.html" class="hover:text-blue-500 transition text-sm">Examples</a>
+                <button id="theme-toggle" class="p-2 rounded-lg bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition">
+                    <svg class="w-5 h-5 sun-icon" fill="currentColor" viewBox="0 0 20 20"><path d="M10.5 1.5H9.5V.5h1v1zm0 17H9.5v-1h1v1zM19 10.5v-1h1v1h-1zm-20 0v-1h1v1H0zm15.657-7.071l.707-.707.707.707-.707.707-.707-.707zm-11.314 11.314l.707-.707.707.707-.707.707-.707-.707zm11.314 0l.707.707-.707.707-.707-.707.707-.707zM4.343 3.429l.707.707-.707.707-.707-.707.707-.707z"/></svg>
+                    <svg class="w-5 h-5 moon-icon hidden" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="pt-32 pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-50 to-purple-50 dark:from-slate-900 dark:to-slate-800">
+        <div class="max-w-6xl mx-auto text-center">
+            <h1 class="text-5xl font-bold mb-6 gradient-text">Quick Reference Guide</h1>
+            <p class="text-xl text-gray-600 dark:text-gray-300">Handy cheat sheets for the most commonly used Tailwind CSS utilities</p>
+        </div>
+    </section>
+
+    <!-- Content -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+
+            <!-- Spacing Scale -->
+            <div class="mb-16">
+                <h2 class="text-3xl font-bold mb-6 gradient-text">Spacing Scale</h2>
+                <div class="glass-effect p-6 rounded-xl">
+                    <div class="reference-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Class</th>
+                                    <th>Size (px)</th>
+                                    <th>Size (rem)</th>
+                                    <th>Usage</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="code-inline">p-0, m-0</span></td>
+                                    <td>0px</td>
+                                    <td>0</td>
+                                    <td>No spacing</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="code-inline">p-1, m-1</span></td>
+                                    <td>4px</td>
+                                    <td>0.25rem</td>
+                                    <td>Extra small</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="code-inline">p-2, m-2</span></td>
+                                    <td>8px</td>
+                                    <td>0.5rem</td>
+                                    <td>Small</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="code-inline">p-4, m-4</span></td>
+                                    <td>16px</td>
+                                    <td>1rem</td>
+                                    <td>Medium</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="code-inline">p-6, m-6</span></td>
+                                    <td>24px</td>
+                                    <td>1.5rem</td>
+                                    <td>Large</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="code-inline">p-8, m-8</span></td>
+                                    <td>32px</td>
+                                    <td>2rem</td>
+                                    <td>Extra large</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="code-inline">p-12, m-12</span></td>
+                                    <td>48px</td>
+                                    <td>3rem</td>
+                                    <td>XXL</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="code-inline">p-16, m-16</span></td>
+                                    <td>64px</td>
+                                    <td>4rem</td>
+                                    <td>XXXL</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Font Sizes -->
+            <div class="mb-16">
+                <h2 class="text-3xl font-bold mb-6 gradient-text">Font Sizes</h2>
+                <div class="glass-effect p-6 rounded-xl">
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="reference-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Class</th>
+                                        <th>Size</th>
+                                        <th>Preview</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><span class="code-inline">text-xs</span></td>
+                                        <td>12px / 1rem</td>
+                                        <td><span class="text-xs">Extra Small</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="code-inline">text-sm</span></td>
+                                        <td>14px / 1.25rem</td>
+                                        <td><span class="text-sm">Small</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="code-inline">text-base</span></td>
+                                        <td>16px / 1.5rem</td>
+                                        <td><span class="text-base">Base</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="code-inline">text-lg</span></td>
+                                        <td>18px / 1.75rem</td>
+                                        <td><span class="text-lg">Large</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="code-inline">text-xl</span></td>
+                                        <td>20px / 1.75rem</td>
+                                        <td><span class="text-xl">XL</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="reference-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Class</th>
+                                        <th>Size</th>
+                                        <th>Preview</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><span class="code-inline">text-2xl</span></td>
+                                        <td>24px / 2rem</td>
+                                        <td><span class="text-2xl">2XL</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="code-inline">text-3xl</span></td>
+                                        <td>30px / 2.25rem</td>
+                                        <td><span class="text-3xl">3XL</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="code-inline">text-4xl</span></td>
+                                        <td>36px / 2.25rem</td>
+                                        <td><span class="text-4xl">4XL</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="code-inline">text-5xl</span></td>
+                                        <td>48px / 3rem</td>
+                                        <td><span class="text-5xl">5XL</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="code-inline">text-6xl</span></td>
+                                        <td>60px / 3.5rem</td>
+                                        <td><span class="text-6xl">6XL</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Common Color Shades -->
+            <div class="mb-16">
+                <h2 class="text-3xl font-bold mb-6 gradient-text">Color Palette</h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="glass-effect p-6 rounded-xl">
+                        <h3 class="font-bold mb-4">Blue Palette</h3>
+                        <div class="space-y-2">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 bg-blue-50 rounded border border-gray-300"></div>
+                                <span class="code-inline">blue-50</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 bg-blue-500 rounded"></div>
+                                <span class="code-inline">blue-500</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 bg-blue-900 rounded"></div>
+                                <span class="code-inline">blue-900</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass-effect p-6 rounded-xl">
+                        <h3 class="font-bold mb-4">Gray Palette</h3>
+                        <div class="space-y-2">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 bg-gray-100 rounded border border-gray-300"></div>
+                                <span class="code-inline">gray-100</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 bg-gray-500 rounded"></div>
+                                <span class="code-inline">gray-500</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 bg-gray-900 rounded"></div>
+                                <span class="code-inline">gray-900</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Breakpoints Cheat Sheet -->
+            <div class="mb-16">
+                <h2 class="text-3xl font-bold mb-6 gradient-text">Responsive Breakpoints</h2>
+                <div class="glass-effect p-6 rounded-xl">
+                    <div class="reference-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Breakpoint</th>
+                                    <th>Class Prefix</th>
+                                    <th>Minimum Width</th>
+                                    <th>CSS</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Default</td>
+                                    <td>None</td>
+                                    <td>0px</td>
+                                    <td><span class="code-inline">w-full</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Small</td>
+                                    <td><span class="code-inline">sm:</span></td>
+                                    <td>640px</td>
+                                    <td><span class="code-inline">sm:w-1/2</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Medium</td>
+                                    <td><span class="code-inline">md:</span></td>
+                                    <td>768px</td>
+                                    <td><span class="code-inline">md:w-1/3</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Large</td>
+                                    <td><span class="code-inline">lg:</span></td>
+                                    <td>1024px</td>
+                                    <td><span class="code-inline">lg:w-1/4</span></td>
+                                </tr>
+                                <tr>
+                                    <td>XL</td>
+                                    <td><span class="code-inline">xl:</span></td>
+                                    <td>1280px</td>
+                                    <td><span class="code-inline">xl:w-1/5</span></td>
+                                </tr>
+                                <tr>
+                                    <td>2XL</td>
+                                    <td><span class="code-inline">2xl:</span></td>
+                                    <td>1536px</td>
+                                    <td><span class="code-inline">2xl:w-1/6</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Flexbox Utilities -->
+            <div class="mb-16">
+                <h2 class="text-3xl font-bold mb-6 gradient-text">Flexbox Utilities</h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="glass-effect p-6 rounded-xl">
+                        <h3 class="font-bold mb-4">Layout Properties</h3>
+                        <div class="space-y-2">
+                            <p><span class="code-inline">flex</span> - display: flex</p>
+                            <p><span class="code-inline">inline-flex</span> - display: inline-flex</p>
+                            <p><span class="code-inline">flex-row</span> - flex-direction: row</p>
+                            <p><span class="code-inline">flex-col</span> - flex-direction: column</p>
+                            <p><span class="code-inline">flex-wrap</span> - flex-wrap: wrap</p>
+                            <p><span class="code-inline">flex-nowrap</span> - flex-wrap: nowrap</p>
+                        </div>
+                    </div>
+                    <div class="glass-effect p-6 rounded-xl">
+                        <h3 class="font-bold mb-4">Alignment Properties</h3>
+                        <div class="space-y-2">
+                            <p><span class="code-inline">justify-start</span></p>
+                            <p><span class="code-inline">justify-center</span></p>
+                            <p><span class="code-inline">justify-between</span></p>
+                            <p><span class="code-inline">items-start</span></p>
+                            <p><span class="code-inline">items-center</span></p>
+                            <p><span class="code-inline">items-end</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid Utilities -->
+            <div class="mb-16">
+                <h2 class="text-3xl font-bold mb-6 gradient-text">Grid Utilities</h2>
+                <div class="glass-effect p-6 rounded-xl">
+                    <div class="reference-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Class</th>
+                                    <th>CSS Property</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="code-inline">grid</span></td>
+                                    <td>display: grid</td>
+                                    <td>Create grid container</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="code-inline">grid-cols-1</span> to <span class="code-inline">grid-cols-12</span></td>
+                                    <td>grid-template-columns</td>
+                                    <td>Define column count</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="code-inline">grid-rows-1</span> to <span class="code-inline">grid-rows-6</span></td>
+                                    <td>grid-template-rows</td>
+                                    <td>Define row count</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="code-inline">gap-0</span> to <span class="code-inline">gap-12</span></td>
+                                    <td>gap</td>
+                                    <td>Space between items</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="code-inline">col-span-1</span> to <span class="code-inline">col-span-12</span></td>
+                                    <td>grid-column</td>
+                                    <td>Span multiple columns</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="code-inline">row-span-1</span> to <span class="code-inline">row-span-6</span></td>
+                                    <td>grid-row</td>
+                                    <td>Span multiple rows</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- States & Variants -->
+            <div class="mb-16">
+                <h2 class="text-3xl font-bold mb-6 gradient-text">States & Variants</h2>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="glass-effect p-6 rounded-xl">
+                        <h3 class="font-bold mb-4">Interaction States</h3>
+                        <div class="space-y-2">
+                            <p><span class="code-inline">hover:</span></p>
+                            <p><span class="code-inline">focus:</span></p>
+                            <p><span class="code-inline">active:</span></p>
+                            <p><span class="code-inline">group-hover:</span></p>
+                            <p><span class="code-inline">peer-hover:</span></p>
+                            <p><span class="code-inline">focus-within:</span></p>
+                        </div>
+                    </div>
+                    <div class="glass-effect p-6 rounded-xl">
+                        <h3 class="font-bold mb-4">Form States</h3>
+                        <div class="space-y-2">
+                            <p><span class="code-inline">disabled:</span></p>
+                            <p><span class="code-inline">required:</span></p>
+                            <p><span class="code-inline">invalid:</span></p>
+                            <p><span class="code-inline">checked:</span></p>
+                            <p><span class="code-inline">placeholder-shown:</span></p>
+                        </div>
+                    </div>
+                    <div class="glass-effect p-6 rounded-xl">
+                        <h3 class="font-bold mb-4">Responsive & Dark</h3>
+                        <div class="space-y-2">
+                            <p><span class="code-inline">sm:, md:, lg:</span></p>
+                            <p><span class="code-inline">dark:</span></p>
+                            <p><span class="code-inline">first:</span></p>
+                            <p><span class="code-inline">last:</span></p>
+                            <p><span class="code-inline">odd:</span></p>
+                            <p><span class="code-inline">even:</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Common Patterns -->
+            <div class="mb-16">
+                <h2 class="text-3xl font-bold mb-6 gradient-text">Common Patterns</h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="glass-effect p-6 rounded-xl">
+                        <h3 class="font-bold mb-4">Centering Content</h3>
+                        <div class="bg-gray-100 dark:bg-gray-800 p-4 rounded font-mono text-sm">
+<pre>{'<div class="flex items-center justify-center h-screen">'}</pre>
+<pre>  Content centered</pre>
+<pre>{'</div>'}</pre>
+                        </div>
+                    </div>
+                    <div class="glass-effect p-6 rounded-xl">
+                        <h3 class="font-bold mb-4">Card Layout</h3>
+                        <div class="bg-gray-100 dark:bg-gray-800 p-4 rounded font-mono text-sm">
+<pre>{'<div class="bg-white rounded-lg'}</pre>
+<pre>  shadow-lg p-6">Card</pre>
+<pre>{'</div>'}</pre>
+                        </div>
+                    </div>
+                    <div class="glass-effect p-6 rounded-xl">
+                        <h3 class="font-bold mb-4">Responsive Grid</h3>
+                        <div class="bg-gray-100 dark:bg-gray-800 p-4 rounded font-mono text-sm">
+<pre>{'<div class="grid grid-cols-1'}</pre>
+<pre>  md:grid-cols-2 lg:grid-cols-3"></pre>
+<pre>  gap-4">Items</pre>
+<pre>{'</div>'}</pre>
+                        </div>
+                    </div>
+                    <div class="glass-effect p-6 rounded-xl">
+                        <h3 class="font-bold mb-4">Button Group</h3>
+                        <div class="bg-gray-100 dark:bg-gray-800 p-4 rounded font-mono text-sm">
+<pre>{'<div class="flex gap-2">'}</pre>
+<pre>  {'<button>Button</button>'}</pre>
+<pre>  {'<button>Button</button>'}</pre>
+<pre>{'</div>'}</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pseudo-Elements -->
+            <div class="mb-16">
+                <h2 class="text-3xl font-bold mb-6 gradient-text">Pseudo-Elements</h2>
+                <div class="glass-effect p-6 rounded-xl">
+                    <div class="reference-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Pseudo-Element</th>
+                                    <th>Usage</th>
+                                    <th>Example</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="code-inline">before:</span></td>
+                                    <td>::before pseudo-element</td>
+                                    <td><span class="code-inline">before:content-['→']</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="code-inline">after:</span></td>
+                                    <td>::after pseudo-element</td>
+                                    <td><span class="code-inline">after:content-['*']</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="code-inline">first-line:</span></td>
+                                    <td>::first-line pseudo-element</td>
+                                    <td><span class="code-inline">first-line:font-bold</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="code-inline">first-letter:</span></td>
+                                    <td>::first-letter pseudo-element</td>
+                                    <td><span class="code-inline">first-letter:text-3xl</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="code-inline">selection:</span></td>
+                                    <td>::selection pseudo-element</td>
+                                    <td><span class="code-inline">selection:bg-blue-500</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="code-inline">marker:</span></td>
+                                    <td>::marker pseudo-element</td>
+                                    <td><span class="code-inline">marker:text-blue-600</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Syntax Guide -->
+            <div class="glass-effect p-8 rounded-xl">
+                <h2 class="text-3xl font-bold mb-6 gradient-text">Syntax Quick Guide</h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="font-bold mb-3">Property-Value Pattern</h3>
+                        <div class="space-y-2 text-sm">
+                            <p><span class="code-inline">p-4</span> = padding: 1rem</p>
+                            <p><span class="code-inline">m-2</span> = margin: 0.5rem</p>
+                            <p><span class="code-inline">bg-blue-500</span> = background-color: #3b82f6</p>
+                            <p><span class="code-inline">text-center</span> = text-align: center</p>
+                            <p><span class="code-inline">flex</span> = display: flex</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="font-bold mb-3">Modifier Pattern</h3>
+                        <div class="space-y-2 text-sm">
+                            <p><span class="code-inline">hover:bg-blue-600</span> = on hover change bg</p>
+                            <p><span class="code-inline">md:w-1/2</span> = at 768px and up, width 50%</p>
+                            <p><span class="code-inline">dark:bg-slate-800</span> = in dark mode</p>
+                            <p><span class="code-inline">focus:ring-2</span> = on focus, add ring</p>
+                            <p><span class="code-inline">group-hover:text-white</span> = parent hover</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white py-12 px-4 sm:px-6 lg:px-8 border-t border-gray-700 mt-20">
+        <div class="max-w-6xl mx-auto text-center">
+            <p class="text-gray-400 mb-4">Created by <span class="text-blue-400">Priyanshu</span></p>
+            <div class="flex justify-center gap-4 mb-4">
+                <a href="https://github.com/showlittlemercy" target="_blank" class="text-blue-400 hover:text-blue-300 transition">GitHub</a>
+                <a href="https://www.linkedin.com/in/priyanshu-thakur-a47774360/" target="_blank" class="text-blue-400 hover:text-blue-300 transition">LinkedIn</a>
+                <a href="https://www.instagram.com/showlittlemercy/" target="_blank" class="text-blue-400 hover:text-blue-300 transition">Instagram</a>
+                <a href="mailto:showlittlemercy@gmail.com" class="text-blue-400 hover:text-blue-300 transition">Email</a>
+            </div>
+            <p class="text-sm text-gray-500">Quick Reference Guide • Built with Tailwind CSS</p>
+        </div>
+    </footer>
+
+    <script>
+        // Dark Mode Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const html = document.documentElement;
+        const sunIcon = document.querySelector('.sun-icon');
+        const moonIcon = document.querySelector('.moon-icon');
+
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        if (currentTheme === 'dark') {
+            html.classList.add('dark');
+            sunIcon.classList.add('hidden');
+            moonIcon.classList.remove('hidden');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            html.classList.toggle('dark');
+            const isDark = html.classList.contains('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            sunIcon.classList.toggle('hidden');
+            moonIcon.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>

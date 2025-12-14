@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tailwind CSS - Complete Documentation & Learning Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in',
+                        'slide-up': 'slideUp 0.6s ease-out',
+                        'bounce-slow': 'bounce 2s infinite',
+                        'pulse-slow': 'pulse 3s infinite',
+                        'glow': 'glow 2s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        glow: {
+                            '0%, 100%': { boxShadow: '0 0 5px rgba(59, 130, 246, 0.5)' },
+                            '50%': { boxShadow: '0 0 20px rgba(59, 130, 246, 0.8)' },
+                        },
+                    },
+                    colors: {
+                        'primary': '#3b82f6',
+                        'dark-bg': '#0f172a',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .dark .glass-effect {
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .code-block {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+        .dark .code-block {
+            background: #0f172a;
+        }
+        .highlight {
+            color: #fbbf24;
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.2);
+        }
+    </style>
+</head>
+<body class="smooth-scroll bg-white dark:bg-dark-bg text-gray-900 dark:text-white transition-colors duration-300">
+    <!-- Navigation Bar -->
+    <nav class="fixed w-full top-0 z-50 glass-effect overflow-hidden">
+        <div class="w-full px-2 py-2 sm:py-4 flex justify-between items-center gap-1">
+            <div class="flex items-center min-w-0 flex-shrink-0">
+                <div class="w-6 h-6 sm:w-8 sm:h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <span class="text-white font-bold text-xs sm:text-lg">T</span>
+                </div>
+                <span class="hidden sm:inline text-xs sm:text-xl font-bold gradient-text ml-1">Tailwind Docs</span>
+            </div>
+            <div class="hidden md:flex items-center space-x-2 sm:space-x-4 lg:space-x-6">
+                <a href="#basics" class="text-xs sm:text-sm lg:text-base hover:text-blue-500 transition duration-300">Basics</a>
+                <a href="#utilities" class="text-xs sm:text-sm lg:text-base hover:text-blue-500 transition duration-300">Utilities</a>
+                <a href="#components" class="text-xs sm:text-sm lg:text-base hover:text-blue-500 transition duration-300">Components</a>
+                <a href="#demo" class="text-xs sm:text-sm lg:text-base hover:text-blue-500 transition duration-300">Live Demo</a>
+                <a href="advanced.html" class="text-xs sm:text-sm lg:text-base hover:text-blue-500 transition duration-300">Advanced</a>
+                <a href="examples.html" class="text-xs sm:text-sm lg:text-base hover:text-blue-500 transition duration-300">Examples</a>
+                <a href="quick-reference.html" class="text-xs sm:text-sm lg:text-base hover:text-blue-500 transition duration-300">Quick Ref</a>
+            </div>
+            <div class="flex items-center gap-1 ml-auto flex-shrink-0">
+                <button id="theme-toggle-nav" class="hidden md:inline-block p-1.5 rounded-lg bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition duration-300 flex-shrink-0">
+                    <svg class="w-4 h-4 sun-icon" fill="currentColor" viewBox="0 0 20 20"><path d="M10.5 1.5H9.5V.5h1v1zm0 17H9.5v-1h1v1zM19 10.5v-1h1v1h-1zm-20 0v-1h1v1H0zm15.657-7.071l.707-.707.707.707-.707.707-.707-.707zm-11.314 11.314l.707-.707.707.707-.707.707-.707-.707zm11.314 0l.707.707-.707.707-.707-.707.707-.707zM4.343 3.429l.707.707-.707.707-.707-.707.707-.707z"/></svg>
+                    <svg class="w-4 h-4 moon-icon hidden" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
+                </button>
+                <button id="menu-toggle" class="md:hidden p-1.5 flex-shrink-0">
+                    <svg class="w-5 h-5 menu-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    <svg class="w-5 h-5 close-icon hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-slate-900 border-t border-gray-200 dark:border-gray-700">
+            <div class="px-2 py-3 space-y-2">
+                <a href="#basics" class="block px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800 transition duration-300 text-sm">Basics</a>
+                <a href="#utilities" class="block px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800 transition duration-300 text-sm">Utilities</a>
+                <a href="#components" class="block px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800 transition duration-300 text-sm">Components</a>
+                <a href="#demo" class="block px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800 transition duration-300 text-sm">Live Demo</a>
+                <a href="advanced.html" class="block px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800 transition duration-300 text-sm">Advanced</a>
+                <a href="examples.html" class="block px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800 transition duration-300 text-sm">Examples</a>
+                <a href="quick-reference.html" class="block px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800 transition duration-300 text-sm">Quick Ref</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Fixed Theme Toggle Button for Mobile -->
+    <button id="theme-toggle" class="fixed bottom-6 right-6 md:hidden z-40 p-3 rounded-full bg-blue-500 dark:bg-purple-600 hover:bg-blue-600 dark:hover:bg-purple-700 transition duration-300 shadow-lg hover:shadow-xl">
+        <svg class="w-6 h-6 text-white sun-icon" fill="currentColor" viewBox="0 0 20 20"><path d="M10.5 1.5H9.5V.5h1v1zm0 17H9.5v-1h1v1zM19 10.5v-1h1v1h-1zm-20 0v-1h1v1H0zm15.657-7.071l.707-.707.707.707-.707.707-.707-.707zm-11.314 11.314l.707-.707.707.707-.707.707-.707-.707zm11.314 0l.707.707-.707.707-.707-.707.707-.707zM4.343 3.429l.707.707-.707.707-.707-.707.707-.707z"/></svg>
+        <svg class="w-6 h-6 text-white moon-icon hidden" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
+    </button>
+
+    <!-- Hero Section -->
+    <section class="pt-20 sm:pt-32 pb-12 sm:pb-20 px-3 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-50 to-purple-50 dark:from-slate-900 dark:to-dark-bg">
+        <div class="max-w-4xl mx-auto text-center animate-fade-in">
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold mb-4 sm:mb-6 gradient-text">Master Tailwind CSS</h1>
+            <p class="text-base sm:text-lg lg:text-xl text-gray-600 dark:text-gray-300 mb-6 sm:mb-8">Complete documentation and learning guide for building modern, responsive websites with utility-first CSS</p>
+            <div class="flex justify-center gap-2 sm:gap-4 flex-wrap">
+                <a href="#basics" class="px-4 sm:px-8 py-2 sm:py-3 bg-blue-500 text-white rounded-lg font-semibold hover:bg-blue-600 transform hover:scale-105 transition duration-300 text-sm sm:text-base">Start Learning</a>
+                <a href="#demo" class="px-4 sm:px-8 py-2 sm:py-3 border-2 border-blue-500 text-blue-500 rounded-lg font-semibold hover:bg-blue-50 dark:hover:bg-slate-800 transition duration-300 text-sm sm:text-base">See Demo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- What is Tailwind CSS Section -->
+    <section id="intro" class="py-12 sm:py-20 px-3 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-2xl sm:text-4xl font-bold mb-6 sm:mb-8 gradient-text">What is Tailwind CSS?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-8">
+                <div class="card-hover glass-effect p-4 sm:p-8 rounded-xl">
+                    <h3 class="text-lg sm:text-2xl font-bold mb-4 flex items-center">
+                        <span class="text-2xl sm:text-3xl mr-3">🎨</span> Utility-First CSS Framework
+                    </h3>
+                    <p class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">Tailwind CSS is a utility-first CSS framework that helps you build modern designs without leaving your HTML. Instead of writing custom CSS, you use pre-defined classes to compose your designs.</p>
+                </div>
+                <div class="card-hover glass-effect p-4 sm:p-8 rounded-xl">
+                    <h3 class="text-lg sm:text-2xl font-bold mb-4 flex items-center">
+                        <span class="text-2xl sm:text-3xl mr-3">⚡</span> Why Choose Tailwind?
+                    </h3>
+                    <ul class="space-y-2 text-sm sm:text-base text-gray-600 dark:text-gray-300">
+                        <li>✓ Faster development</li>
+                        <li>✓ Smaller file sizes</li>
+                        <li>✓ Highly customizable</li>
+                        <li>✓ Built-in responsive design</li>
+                        <li>✓ Dark mode support</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Basics Section -->
+    <section id="basics" class="py-12 sm:py-20 px-3 sm:px-6 lg:px-8 bg-gray-50 dark:bg-slate-800">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-2xl sm:text-4xl font-bold mb-8 sm:mb-12 gradient-text">Tailwind CSS Fundamentals</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-8">
+                <!-- Installation -->
+                <div class="card-hover glass-effect p-4 sm:p-8 rounded-xl">
+                    <h3 class="text-lg sm:text-2xl font-bold mb-4">📦 Installation</h3>
+                    <p class="text-sm sm:text-base text-gray-600 dark:text-gray-300 mb-4">Install Tailwind CSS via npm:</p>
+                    <div class="code-block text-xs sm:text-sm">
+                        <div>npm install -D tailwindcss</div>
+                        <div>npx tailwindcss init</div>
+                    </div>
+                    <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-4">For development builds, generate Tailwind CSS classes dynamically.</p>
+                </div>
+
+                <!-- Configuration -->
+                <div class="card-hover glass-effect p-4 sm:p-8 rounded-xl">
+                    <h3 class="text-lg sm:text-2xl font-bold mb-4">⚙️ Configuration</h3>
+                    <p class="text-sm sm:text-base text-gray-600 dark:text-gray-300 mb-4">Configure your tailwind.config.js:</p>
+                    <div class="code-block text-xs sm:text-sm">
+                        <div><span class="highlight">module.exports</span> = {</div>
+                        <div class="ml-4">content: ["./src/**/*.{html,js}"],</div>
+                        <div class="ml-4">theme: { extend: {} },</div>
+                        <div class="ml-4">plugins: [],</div>
+                        <div>}</div>
+                    </div>
+                </div>
+
+                <!-- Responsive Design -->
+                <div class="card-hover glass-effect p-4 sm:p-8 rounded-xl">
+                    <h3 class="text-lg sm:text-2xl font-bold mb-4">📱 Responsive Design</h3>
+                    <p class="text-sm sm:text-base text-gray-600 dark:text-gray-300 mb-4">Tailwind uses breakpoints for responsive design:</p>
+                    <div class="code-block text-xs sm:text-sm">
+                        <div><span class="highlight">sm:</span> 640px</div>
+                        <div><span class="highlight">md:</span> 768px</div>
+                        <div><span class="highlight">lg:</span> 1024px</div>
+                        <div><span class="highlight">xl:</span> 1280px</div>
+                        <div><span class="highlight">2xl:</span> 1536px</div>
+                    </div>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 mt-4">Use prefixes like md:text-lg for mobile-first approach.</p>
+                </div>
+
+                <!-- Customization -->
+                <div class="card-hover glass-effect p-4 sm:p-8 rounded-xl">
+                    <h3 class="text-lg sm:text-2xl font-bold mb-4">🎯 Customization</h3>
+                    <p class="text-sm sm:text-base text-gray-600 dark:text-gray-300 mb-4">Extend Tailwind's default theme:</p>
+                    <div class="code-block text-xs sm:text-sm">
+                        <div><span class="highlight">theme:</span> {</div>
+                        <div class="ml-4"><span class="highlight">colors:</span> { custom: '#123' },</div>
+                        <div class="ml-4"><span class="highlight">spacing:</span> { xs: '2px' }</div>
+                        <div>}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Utility Classes Section -->
+    <section id="utilities" class="py-12 sm:py-20 px-3 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-2xl sm:text-4xl font-bold mb-8 sm:mb-12 gradient-text">Core Utility Classes</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 mb-8 sm:mb-12">
+                <!-- Typography -->
+                <div class="card-hover glass-effect p-4 sm:p-6 rounded-xl">
+                    <h3 class="text-lg sm:text-xl font-bold mb-4">✏️ Typography</h3>
+                    <div class="space-y-2 sm:space-y-3 text-xs sm:text-sm">
+                        <div><code class="bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded">text-xs to text-9xl</code></div>
+                        <div><code class="bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded">font-thin to font-black</code></div>
+                        <div><code class="bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded">leading-{n} (line-height)</code></div>
+                        <div><code class="bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded">tracking-{n} (letter-spacing)</code></div>
+                        <div><code class="bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded">italic, underline, line-through</code></div>
+                    </div>
+                </div>
+
+                <!-- Spacing -->
+                <div class="card-hover glass-effect p-4 sm:p-6 rounded-xl">
+                    <h3 class="text-lg sm:text-xl font-bold mb-4">📏 Spacing</h3>
+                    <div class="space-y-2 sm:space-y-3 text-xs sm:text-sm">
+                        <div><code class="bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded">m-{n} (margin)</code></div>
+                        <div><code class="bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded">p-{n} (padding)</code></div>
+                        <div><code class="bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded">gap-{n} (grid gap)</code></div>
+                        <div><code class="bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded">space-{n} (space between)</code></div>
+                        <div class="text-xs text-gray-500">Scale: 1(4px), 2(8px), 4(16px), 8(32px)...</div>
+                    </div>
+                </div>
+
+                <!-- Colors -->
+                <div class="card-hover glass-effect p-6 rounded-xl">
+                    <h3 class="text-xl font-bold mb-4">🎨 Colors</h3>
+                    <div class="space-y-3 text-sm">
+                        <div><code class="bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded">text-{color}</code></div>
+                        <div><code class="bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded">bg-{color}</code></div>
+                        <div><code class="bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded">border-{color}</code></div>
+                        <div><code class="bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded">hover:, dark:, focus:</code></div>
+                        <div class="flex flex-wrap gap-1 mt-2">
+                            <div class="w-6 h-6 bg-red-500 rounded"></div>
+                            <div class="w-6 h-6 bg-blue-500 rounded"></div>
+                            <div class="w-6 h-6 bg-green-500 rounded"></div>
+                            <div class="w-6 h-6 bg-purple-500 rounded"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flexbox & Grid -->
+                <div class="card-hover glass-effect p-6 rounded-xl">
+                    <h3 class="text-xl font-bold mb-4">📦 Flexbox & Grid</h3>
+                    <div class="space-y-3 text-sm">
+                        <div><code class="bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded">flex, grid</code></div>
+                        <div><code class="bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded">justify-{n}, items-{n}</code></div>
+                        <div><code class="bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded">grid-cols-{n}</code></div>
+                        <div><code class="bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded">gap-{n}</code></div>
+                        <div><code class="bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded">flex-col, flex-wrap</code></div>
+                    </div>
+                </div>
+
+                <!-- Sizing -->
+                <div class="card-hover glass-effect p-4 sm:p-6 rounded-xl">
+                    <h3 class="text-lg sm:text-xl font-bold mb-4">📐 Sizing</h3>
+                    <div class="space-y-2 sm:space-y-3 text-xs sm:text-sm">
+                        <div><code class="bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded">w-{n}, h-{n}</code></div>
+                        <div><code class="bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded">min-w, max-w</code></div>
+                        <div><code class="bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded">w-full, h-screen</code></div>
+                        <div><code class="bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded">aspect-square, aspect-video</code></div>
+                        <div><code class="bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded">overflow-hidden, truncate</code></div>
+                    </div>
+                </div>
+
+                <!-- Effects & Transforms -->
+                <div class="card-hover glass-effect p-4 sm:p-6 rounded-xl">
+                    <h3 class="text-lg sm:text-xl font-bold mb-4">✨ Effects & Transforms</h3>
+                    <div class="space-y-2 sm:space-y-3 text-xs sm:text-sm">
+                        <div><code class="bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded">shadow-{n}</code></div>
+                        <div><code class="bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded">opacity-{n}</code></div>
+                        <div><code class="bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded">scale, rotate, translate</code></div>
+                        <div><code class="bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded">blur, brightness, contrast</code></div>
+                        <div><code class="bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded">transition, duration, ease</code></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Examples -->
+            <h3 class="text-lg sm:text-2xl font-bold mb-4 sm:mb-6">Utility Class Examples</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-8">
+                <div class="card-hover glass-effect p-4 sm:p-6 rounded-xl">
+                    <p class="text-xs sm:text-sm font-semibold mb-3">Display Utilities</p>
+                    <div class="code-block text-xs sm:text-sm">
+                        <div>block, inline-block, inline</div>
+                        <div>hidden, invisible</div>
+                        <div>flex, grid, table</div>
+                        <div>absolute, relative, fixed</div>
+                        <div>top-0, right-0, bottom-0, left-0</div>
+                        <div>z-10, z-50</div>
+                    </div>
+                </div>
+
+                <div class="card-hover glass-effect p-4 sm:p-6 rounded-xl">
+                    <p class="text-xs sm:text-sm font-semibold mb-3">Interaction Utilities</p>
+                    <div class="code-block text-xs sm:text-sm">
+                        <div>hover:bg-blue-600</div>
+                        <div>focus:ring-2 focus:ring-blue-500</div>
+                        <div>active:scale-95</div>
+                        <div>disabled:opacity-50</div>
+                        <div>group-hover:text-white</div>
+                        <div>transition duration-300 ease-in-out</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Components Section -->
+    <section id="components" class="py-12 sm:py-20 px-3 sm:px-6 lg:px-8 bg-gray-50 dark:bg-slate-800">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-2xl sm:text-4xl font-bold mb-8 sm:mb-12 gradient-text">Component Patterns</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-8 mb-8 sm:mb-12">
+                <!-- Button Examples -->
+                <div class="card-hover glass-effect p-4 sm:p-8 rounded-xl">
+                    <h3 class="text-lg sm:text-2xl font-bold mb-4 sm:mb-6">Buttons</h3>
+                    <div class="space-y-3 sm:space-y-4">
+                        <button class="w-full px-3 sm:px-4 py-1.5 sm:py-2 bg-blue-500 text-white rounded-lg font-semibold text-sm sm:text-base hover:bg-blue-600 transform hover:scale-105 transition duration-300">Primary Button</button>
+                        <button class="w-full px-3 sm:px-4 py-1.5 sm:py-2 border-2 border-blue-500 text-blue-500 rounded-lg font-semibold text-sm sm:text-base hover:bg-blue-50 dark:hover:bg-slate-700 transition duration-300">Secondary Button</button>
+                        <button class="w-full px-3 sm:px-4 py-1.5 sm:py-2 bg-green-500 text-white rounded-lg font-semibold text-sm sm:text-base hover:bg-green-600 active:scale-95 transition duration-300">Success Button</button>
+                        <button class="w-full px-3 sm:px-4 py-1.5 sm:py-2 bg-red-500 text-white rounded-lg font-semibold text-sm sm:text-base hover:bg-red-600 disabled:opacity-50 disabled:cursor-not-allowed transition duration-300">Danger Button</button>
+                    </div>
+                </div>
+
+                <!-- Cards -->
+                <div class="card-hover glass-effect p-4 sm:p-8 rounded-xl">
+                    <h3 class="text-lg sm:text-2xl font-bold mb-4 sm:mb-6">Cards</h3>
+                    <div class="bg-white dark:bg-slate-700 rounded-lg p-4 sm:p-6 shadow-lg hover:shadow-2xl transition duration-300">
+                        <h4 class="text-base sm:text-lg font-bold mb-2">Card Title</h4>
+                        <p class="text-gray-600 dark:text-gray-300 text-xs sm:text-sm mb-4">This is a sample card component showing typical card structure and styling.</p>
+                        <button class="text-blue-500 hover:text-blue-700 font-semibold text-xs sm:text-sm">Learn More →</button>
+                    </div>
+                </div>
+
+                <!-- Forms -->
+                <div class="card-hover glass-effect p-4 sm:p-8 rounded-xl">
+                    <h3 class="text-lg sm:text-2xl font-bold mb-4 sm:mb-6">Form Elements</h3>
+                    <div class="space-y-3 sm:space-y-4">
+                        <div>
+                            <label class="block text-xs sm:text-sm font-medium mb-2">Email</label>
+                            <input type="email" placeholder="you@example.com" class="w-full px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-slate-700">
+                        </div>
+                        <div>
+                            <label class="block text-xs sm:text-sm font-medium mb-2">Message</label>
+                            <textarea placeholder="Your message..." class="w-full px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-slate-700" rows="3"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Badges & Tags -->
+                <div class="card-hover glass-effect p-4 sm:p-8 rounded-xl">
+                    <h3 class="text-lg sm:text-2xl font-bold mb-4 sm:mb-6">Badges & Tags</h3>
+                    <div class="flex flex-wrap gap-2 sm:gap-3">
+                        <span class="px-2 sm:px-3 py-1 bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-100 rounded-full text-xs sm:text-sm font-semibold">CSS</span>
+                        <span class="px-2 sm:px-3 py-1 bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-100 rounded-full text-xs sm:text-sm font-semibold">Responsive</span>
+                        <span class="px-2 sm:px-3 py-1 bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-100 rounded-full text-xs sm:text-sm font-semibold">Utility-First</span>
+                        <span class="px-2 sm:px-3 py-1 bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-100 rounded-full text-xs sm:text-sm font-semibold">Modern</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid Layout Example -->
+            <div class="card-hover glass-effect p-4 sm:p-8 rounded-xl">
+                <h3 class="text-lg sm:text-2xl font-bold mb-4 sm:mb-6">Grid Layouts</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-2 sm:gap-4">
+                    <div class="bg-gradient-to-br from-blue-400 to-blue-600 rounded-lg p-4 sm:p-6 text-white h-28 sm:h-32 flex items-center justify-center font-bold text-sm sm:text-base">Grid Item 1</div>
+                    <div class="bg-gradient-to-br from-purple-400 to-purple-600 rounded-lg p-4 sm:p-6 text-white h-28 sm:h-32 flex items-center justify-center font-bold text-sm sm:text-base">Grid Item 2</div>
+                    <div class="bg-gradient-to-br from-pink-400 to-pink-600 rounded-lg p-4 sm:p-6 text-white h-28 sm:h-32 flex items-center justify-center font-bold text-sm sm:text-base">Grid Item 3</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advanced Features Section -->
+    <section class="py-12 sm:py-20 px-3 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-2xl sm:text-4xl font-bold mb-8 sm:mb-12 gradient-text">Advanced Features</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-8">
+                <!-- Dark Mode -->
+                <div class="card-hover glass-effect p-4 sm:p-8 rounded-xl">
+                    <h3 class="text-lg sm:text-2xl font-bold mb-4">🌙 Dark Mode Support</h3>
+                    <p class="text-sm sm:text-base text-gray-600 dark:text-gray-300 mb-4">Tailwind makes dark mode implementation easy:</p>
+                    <div class="code-block text-xs sm:text-sm">
+                        <div><span class="highlight">dark:</span>bg-slate-900</div>
+                        <div><span class="highlight">dark:</span>text-white</div>
+                        <div><span class="highlight">dark:</span>border-gray-700</div>
+                    </div>
+                    <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-4">Enable in tailwind.config.js with darkMode: 'class'</p>
+                </div>
+
+                <!-- Responsive Variants -->
+                <div class="card-hover glass-effect p-4 sm:p-8 rounded-xl">
+                    <h3 class="text-2xl font-bold mb-4">📱 Responsive Variants</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-4">Mobile-first approach for all screens:</p>
+                    <div class="code-block">
+                        <div><span class="highlight">md:</span>grid-cols-3</div>
+                        <div><span class="highlight">lg:</span>text-2xl</div>
+                        <div><span class="highlight">xl:</span>w-1/2</div>
+                    </div>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 mt-4">Design for mobile first, enhance for larger screens</p>
+                </div>
+
+                <!-- Arbitrary Values -->
+                <div class="card-hover glass-effect p-8 rounded-xl">
+                    <h3 class="text-2xl font-bold mb-4">🎯 Arbitrary Values</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-4">Use any value when predefined options don't fit:</p>
+                    <div class="code-block">
+                        <div>w-[23rem]</div>
+                        <div>bg-[#f2a4b5]</div>
+                        <div>top-[117px]</div>
+                    </div>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 mt-4">Square brackets [] wrap custom values</p>
+                </div>
+
+                <!-- Plugin System -->
+                <div class="card-hover glass-experience p-4 sm:p-8 rounded-xl">
+                    <h3 class="text-lg sm:text-2xl font-bold mb-4">🔌 Plugin System</h3>
+                    <p class="text-sm sm:text-base text-gray-600 dark:text-gray-300 mb-4">Extend Tailwind with custom plugins:</p>
+                    <div class="code-block text-xs sm:text-sm">
+                        <div><span class="highlight">plugins:</span> [</div>
+                        <div class="ml-4">require('@tailwindcss/forms'),</div>
+                        <div class="ml-4">require('@tailwindcss/typography'),</div>
+                        <div>]</div>
+                    </div>
+                </div>
+
+                <!-- Hover & Focus States -->
+                <div class="card-hover glass-effect p-4 sm:p-8 rounded-xl">
+                    <h3 class="text-lg sm:text-2xl font-bold mb-4">🎨 Interactive States</h3>
+                    <div class="space-y-2 sm:space-y-3">
+                        <button class="w-full px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-base bg-blue-500 text-white rounded hover:bg-blue-600 focus:ring-2 focus:ring-blue-300 transition">Hover & Focus States</button>
+                        <button class="w-full px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-base border-2 border-purple-500 text-purple-500 rounded active:bg-purple-100 dark:active:bg-purple-900 transition">Active State</button>
+                        <button class="w-full px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-base bg-green-500 text-white rounded group-hover:bg-green-600 transition">Group Hover</button>
+                    </div>
+                </div>
+
+                <!-- Animations -->
+                <div class="card-hover glass-effect p-4 sm:p-8 rounded-xl">
+                    <h3 class="text-lg sm:text-2xl font-bold mb-4">✨ Built-in Animations</h3>
+                    <div class="grid grid-cols-2 gap-2 sm:gap-4">
+                        <div class="bg-blue-500 text-white rounded p-3 sm:p-4 animate-pulse text-center text-xs sm:text-base">Pulse</div>
+                        <div class="bg-purple-500 text-white rounded p-3 sm:p-4 animate-bounce text-center text-xs sm:text-base">Bounce</div>
+                        <div class="bg-pink-500 text-white rounded p-3 sm:p-4 animate-spin text-center text-xs sm:text-base">Spin</div>
+                        <div class="bg-green-500 text-white rounded p-3 sm:p-4 animate-ping text-center text-xs sm:text-base">Ping</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Demo Section -->
+    <section id="demo" class="py-12 sm:py-20 px-3 sm:px-6 lg:px-8 bg-gray-50 dark:bg-slate-800">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-2xl sm:text-4xl font-bold mb-8 sm:mb-12 gradient-text">🚀 Live Interactive Demo</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-8">
+                <!-- Color Playground -->
+                <div class="card-hover glass-effect p-4 sm:p-8 rounded-xl">
+                    <h3 class="text-lg sm:text-2xl font-bold mb-4 sm:mb-6">Color Playground</h3>
+                    <div class="space-y-3 sm:space-y-4">
+                        <div class="space-y-2">
+                            <label class="block text-xs sm:text-sm font-medium">Background Color</label>
+                            <select id="bgColor" class="w-full p-1.5 sm:p-2 text-xs sm:text-base border border-gray-300 dark:border-gray-600 rounded dark:bg-slate-700">
+                                <option value="bg-red-500">Red</option>
+                                <option value="bg-blue-500">Blue</option>
+                                <option value="bg-green-500">Green</option>
+                                <option value="bg-purple-500">Purple</option>
+                                <option value="bg-yellow-500">Yellow</option>
+                            </select>
+                        </div>
+                        <div id="colorDemo" class="w-full h-24 sm:h-32 bg-blue-500 rounded-lg transition duration-500 flex items-center justify-center text-white font-bold text-sm sm:text-base">
+                            Color Demo Box
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Responsive Tester -->
+                <div class="card-hover glass-effect p-4 sm:p-8 rounded-xl">
+                    <h3 class="text-lg sm:text-2xl font-bold mb-4 sm:mb-6">Responsive Grid Tester</h3>
+                    <div class="space-y-3 sm:space-y-4">
+                        <label class="block text-xs sm:text-sm font-medium">Grid Columns</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-3">
+                            <div class="bg-blue-400 text-white rounded-lg p-3 sm:p-4 flex items-center justify-center font-bold h-20 sm:h-24 text-xs sm:text-base">1</div>
+                            <div class="bg-purple-400 text-white rounded-lg p-3 sm:p-4 flex items-center justify-center font-bold h-20 sm:h-24 text-xs sm:text-base">2</div>
+                            <div class="bg-pink-400 text-white rounded-lg p-3 sm:p-4 flex items-center justify-center font-bold h-20 sm:h-24 text-xs sm:text-base">3</div>
+                            <div class="bg-green-400 text-white rounded-lg p-3 sm:p-4 flex items-center justify-center font-bold h-20 sm:h-24 text-xs sm:text-base">4</div>
+                        </div>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">Resize your browser to see responsive changes</p>
+                    </div>
+                </div>
+
+                <!-- Spacing Calculator -->
+                <div class="card-hover glass-effect p-4 sm:p-8 rounded-xl">
+                    <h3 class="text-lg sm:text-2xl font-bold mb-4 sm:mb-6">Spacing Calculator</h3>
+                    <div class="space-y-3 sm:space-y-4">
+                        <div>
+                            <label class="block text-xs sm:text-sm font-medium mb-2">Padding Value (0-24)</label>
+                            <input type="range" id="paddingRange" min="0" max="24" value="4" class="w-full">
+                            <div id="spacingDemo" class="mt-3 sm:mt-4 bg-gradient-to-r from-blue-400 to-purple-500 rounded-lg text-white font-bold flex items-center justify-center p-4 h-16 sm:h-20 text-xs sm:text-base">
+                                Padding Value
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text Animation -->
+                <div class="card-hover glass-effect p-8 rounded-xl">
+                    <h3 class="text-2xl font-bold mb-6">Animation Effects</h3>
+                    <div class="space-y-4">
+                        <div class="text-center">
+                            <button id="animateBtn" class="px-4 sm:px-6 py-1.5 sm:py-2 text-xs sm:text-base bg-blue-500 text-white rounded-lg font-semibold hover:bg-blue-600 transition mb-4">Trigger Animation</button>
+                            <div id="animateBox" class="h-16 sm:h-20 bg-gradient-to-r from-pink-500 to-yellow-500 rounded-lg flex items-center justify-center text-white font-bold text-xs sm:text-base">
+                                Animate Me
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text Styling Demo -->
+                <div class="card-hover glass-effect p-4 sm:p-8 rounded-xl">
+                    <h3 class="text-lg sm:text-2xl font-bold mb-4 sm:mb-6">Text Styling</h3>
+                    <div class="space-y-3 sm:space-y-4">
+                        <div class="text-3xl sm:text-6xl font-black gradient-text">Extra Bold</div>
+                        <div class="text-xl sm:text-4xl font-bold">Bold Text</div>
+                        <div class="text-lg sm:text-2xl font-semibold">Semibold Text</div>
+                        <div class="text-sm sm:text-lg italic">Italic Text</div>
+                        <div class="text-xs sm:text-base underline">Underlined Text</div>
+                        <div class="text-xs sm:text-base line-through text-red-500">Strikethrough</div>
+                    </div>
+                </div>
+
+                <!-- Shadow Effects -->
+                <div class="card-hover glass-effect p-4 sm:p-8 rounded-xl">
+                    <h3 class="text-lg sm:text-2xl font-bold mb-4 sm:mb-6">Shadow Effects</h3>
+                    <div class="grid grid-cols-2 gap-2 sm:gap-4">
+                        <div class="h-20 sm:h-24 bg-white dark:bg-slate-700 rounded shadow"></div>
+                        <div class="h-20 sm:h-24 bg-white dark:bg-slate-700 rounded shadow-md"></div>
+                        <div class="h-20 sm:h-24 bg-white dark:bg-slate-700 rounded shadow-lg"></div>
+                        <div class="h-20 sm:h-24 bg-white dark:bg-slate-700 rounded shadow-2xl"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Best Practices Section -->
+    <section class="py-12 sm:py-20 px-3 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-2xl sm:text-4xl font-bold mb-8 sm:mb-12 gradient-text">Best Practices & Tips</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-8">
+                <div class="card-hover glass-effect p-4 sm:p-8 rounded-xl">
+                    <h3 class="text-lg sm:text-2xl font-bold mb-4 flex items-center">
+                        <span class="text-2xl sm:text-3xl mr-3">✓</span> Do's
+                    </h3>
+                    <ul class="space-y-2 sm:space-y-3 text-xs sm:text-base text-gray-600 dark:text-gray-300">
+                        <li class="flex items-start">
+                            <span class="text-green-500 mr-3 text-lg flex-shrink-0">→</span>
+                            <span>Use mobile-first responsive design approach</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-green-500 mr-3 text-lg flex-shrink-0">→</span>
+                            <span>Customize theme for brand consistency</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-green-500 mr-3 text-lg flex-shrink-0">→</span>
+                            <span>Use @apply for component extraction</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-green-500 mr-3 text-lg flex-shrink-0">→</span>
+                            <span>Leverage utility-first workflow</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-green-500 mr-3 text-lg flex-shrink-0">→</span>
+                            <span>Use arbitrary values for custom needs</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="card-hover glass-effect p-4 sm:p-8 rounded-xl">
+                    <h3 class="text-lg sm:text-2xl font-bold mb-4 flex items-center">
+                        <span class="text-2xl sm:text-3xl mr-3">✗</span> Don'ts
+                    </h3>
+                    <ul class="space-y-3 text-gray-600 dark:text-gray-300">
+                        <li class="flex items-start">
+                            <span class="text-red-500 mr-3 text-lg">×</span>
+                            <span>Don't fight the framework - embrace utility-first</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-red-500 mr-3 text-lg">×</span>
+                            <span>Avoid adding unnecessary custom CSS</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-red-500 mr-3 text-lg">×</span>
+                            <span>Don't create classes for everything</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-red-500 mr-3 text-lg">×</span>
+                            <span>Avoid deep nesting in configuration</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-red-500 mr-3 text-lg">×</span>
+                            <span>Don't ignore performance optimization</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="card-hover glass-effect p-8 rounded-xl md:col-span-2">
+                    <h3 class="text-2xl font-bold mb-4">💡 Pro Tips</h3>
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div class="bg-blue-50 dark:bg-blue-900 p-4 rounded">
+                            <p class="font-semibold mb-2">Use @apply Wisely</p>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">Extract component styles only for repeated patterns</p>
+                        </div>
+                        <div class="bg-purple-50 dark:bg-purple-900 p-4 rounded">
+                            <p class="font-semibold mb-2">Template Variables</p>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">Use CSS variables for dynamic theme switching</p>
+                        </div>
+                        <div class="bg-pink-50 dark:bg-pink-900 p-4 rounded">
+                            <p class="font-semibold mb-2">Bundle Size</p>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">Configure content paths to minimize CSS output</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50 dark:bg-slate-800">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-2xl sm:text-4xl font-bold mb-8 sm:mb-12 gradient-text">📚 Resources & Learning</h2>
+            
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-6">
+                <a href="quick-reference.html" target="_self" class="card-hover glass-effect p-3 sm:p-6 rounded-xl text-center hover:shadow-lg transition">
+                    <div class="text-2xl sm:text-4xl mb-2 sm:mb-3">📋</div>
+                    <h3 class="font-bold mb-1 sm:mb-2 text-xs sm:text-base">Quick Ref</h3>
+                    <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-300">Cheat sheets</p>
+                </a>
+
+                <a href="advanced.html" target="_self" class="card-hover glass-effect p-3 sm:p-6 rounded-xl text-center hover:shadow-lg transition">
+                    <div class="text-2xl sm:text-4xl mb-2 sm:mb-3">⚙️</div>
+                    <h3 class="font-bold mb-1 sm:mb-2 text-xs sm:text-base">Advanced</h3>
+                    <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-300">Plugins & config</p>
+                </a>
+
+                <a href="examples.html" target="_self" class="card-hover glass-effect p-3 sm:p-6 rounded-xl text-center hover:shadow-lg transition">
+                    <div class="text-2xl sm:text-4xl mb-2 sm:mb-3">🎨</div>
+                    <h3 class="font-bold mb-1 sm:mb-2 text-xs sm:text-base">Examples</h3>
+                    <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-300">Real templates</p>
+                </a>
+                
+                <a href="https://tailwindcss.com" target="_blank" class="card-hover glass-effect p-3 sm:p-6 rounded-xl text-center hover:shadow-lg transition">
+                    <div class="text-2xl sm:text-4xl mb-2 sm:mb-3">📖</div>
+                    <h3 class="font-bold mb-1 sm:mb-2 text-xs sm:text-base">Official</h3>
+                    <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-300">Full docs</p>
+                </a>
+                
+                <a href="https://play.tailwindcss.com" target="_blank" class="card-hover glass-effect p-3 sm:p-6 rounded-xl text-center hover:shadow-lg transition">
+                    <div class="text-2xl sm:text-4xl mb-2 sm:mb-3">🎮</div>
+                    <h3 class="font-bold mb-1 sm:mb-2 text-xs sm:text-base">Playground</h3>
+                    <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-300">Test code</p>
+                </a>
+
+                <a href="https://github.com/tailwindlabs" target="_blank" class="card-hover glass-effect p-3 sm:p-6 rounded-xl text-center hover:shadow-lg transition">
+                    <div class="text-2xl sm:text-4xl mb-2 sm:mb-3">🐙</div>
+                    <h3 class="font-bold mb-1 sm:mb-2 text-xs sm:text-base">GitHub</h3>
+                    <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-300">Source code</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Creator Info -->
+    <footer class="bg-dark-bg text-white py-8 sm:py-16 px-3 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-12 mb-6 sm:mb-12 pb-6 sm:pb-12 border-b border-gray-700">
+                <!-- About -->
+                <div>
+                    <h3 class="text-lg sm:text-2xl font-bold mb-3 sm:mb-4 gradient-text">About This Guide</h3>
+                    <p class="text-xs sm:text-base text-gray-300 leading-relaxed">A comprehensive documentation and learning resource for Tailwind CSS. This guide covers everything from basics to advanced techniques, with interactive demos and practical examples.</p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-lg sm:text-2xl font-bold mb-3 sm:mb-4">Quick Links</h3>
+                    <ul class="space-y-1 sm:space-y-2 text-xs sm:text-base text-gray-300">
+                        <li><a href="#basics" class="hover:text-blue-400 transition">Fundamentals</a></li>
+                        <li><a href="#utilities" class="hover:text-blue-400 transition">Utility Classes</a></li>
+                        <li><a href="#components" class="hover:text-blue-400 transition">Components</a></li>
+                        <li><a href="#demo" class="hover:text-blue-400 transition">Live Demo</a></li>
+                    </ul>
+                </div>
+
+                <!-- Creator Info -->
+                <div>
+                    <h3 class="text-lg sm:text-2xl font-bold mb-3 sm:mb-4">Creator</h3>
+                    <div class="space-y-2 sm:space-y-3">
+                        <div>
+                            <p class="text-xs sm:text-sm text-gray-400">Developed by</p>
+                            <p class="text-lg sm:text-xl font-bold text-blue-400">Priyanshu</p>
+                        </div>
+                        <div>
+                            <p class="text-xs sm:text-sm text-gray-400">Email</p>
+                            <a href="mailto:showlittlemercy@gmail.com" class="text-blue-400 hover:text-blue-300 transition text-xs sm:text-base">showlittlemercy@gmail.com</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Social Links -->
+            <div class="text-center">
+                <h3 class="text-base sm:text-xl font-bold mb-4 sm:mb-6">Connect With Me</h3>
+                <div class="flex justify-center gap-2 sm:gap-6 mb-6 sm:mb-8 flex-wrap">
+                    <a href="https://github.com/showlittlemercy" target="_blank" class="flex items-center gap-1 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-gray-800 rounded-lg hover:bg-gray-700 transition group text-xs sm:text-base">
+                        <span class="text-lg sm:text-2xl group-hover:scale-110 transition">🐙</span>
+                        <span>GitHub</span>
+                    </a>
+                    <a href="https://www.linkedin.com/in/priyanshu-thakur-a47774360/" target="_blank" class="flex items-center gap-1 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-gray-800 rounded-lg hover:bg-gray-700 transition group text-xs sm:text-base">
+                        <span class="text-lg sm:text-2xl group-hover:scale-110 transition">💼</span>
+                        <span>LinkedIn</span>
+                    </a>
+                    <a href="https://www.instagram.com/showlittlemercy/" target="_blank" class="flex items-center gap-1 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-gray-800 rounded-lg hover:bg-gray-700 transition group text-xs sm:text-base">
+                        <span class="text-lg sm:text-2xl group-hover:scale-110 transition">📸</span>
+                        <span>Instagram</span>
+                    </a>
+                    <a href="mailto:showlittlemercy@gmail.com" class="flex items-center gap-1 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-gray-800 rounded-lg hover:bg-gray-700 transition group text-xs sm:text-base">
+                        <span class="text-lg sm:text-2xl group-hover:scale-110 transition">✉️</span>
+                        <span>Email</span>
+                    </a>
+                </div>
+
+                <div class="text-gray-400 text-xs sm:text-sm">
+                    <p>© 2025 Priyanshu - Tailwind CSS Documentation</p>
+                    <p class="mt-2">Built with <span class="text-red-500">❤️</span> using HTML, Tailwind CSS & JavaScript</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Dark Mode Toggle - Handle both buttons
+        const themeToggleNav = document.getElementById('theme-toggle-nav');
+        const themeToggleMobile = document.getElementById('theme-toggle');
+        const html = document.documentElement;
+        const sunIcons = document.querySelectorAll('.sun-icon');
+        const moonIcons = document.querySelectorAll('.moon-icon');
+
+        // Check for saved theme preference or default to light mode
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        if (currentTheme === 'dark') {
+            html.classList.add('dark');
+            sunIcons.forEach(icon => icon.classList.add('hidden'));
+            moonIcons.forEach(icon => icon.classList.remove('hidden'));
+        }
+
+        const toggleTheme = () => {
+            html.classList.toggle('dark');
+            const isDark = html.classList.contains('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            sunIcons.forEach(icon => icon.classList.toggle('hidden'));
+            moonIcons.forEach(icon => icon.classList.toggle('hidden'));
+        };
+
+        themeToggleNav?.addEventListener('click', toggleTheme);
+        themeToggleMobile?.addEventListener('click', toggleTheme);
+
+        // Color Playground
+        const bgColorSelect = document.getElementById('bgColor');
+        const colorDemo = document.getElementById('colorDemo');
+
+        bgColorSelect.addEventListener('change', (e) => {
+            // Remove all bg- classes
+            colorDemo.className = colorDemo.className.replace(/bg-\w+-\d+/, e.target.value);
+            colorDemo.classList.add(e.target.value);
+        });
+
+        // Spacing Calculator
+        const paddingRange = document.getElementById('paddingRange');
+        const spacingDemo = document.getElementById('spacingDemo');
+
+        paddingRange.addEventListener('input', (e) => {
+            const value = e.target.value;
+            const pxValue = value * 4;
+            spacingDemo.style.padding = pxValue + 'px';
+            spacingDemo.textContent = `Padding: ${pxValue}px (p-${value})`;
+        });
+
+        // Animation Demo
+        const animateBtn = document.getElementById('animateBtn');
+        const animateBox = document.getElementById('animateBox');
+
+        animateBtn.addEventListener('click', () => {
+            animateBox.style.animation = 'none';
+            setTimeout(() => {
+                animateBox.style.animation = 'slideUp 0.6s ease-out';
+            }, 10);
+        });
+
+        // Menu Toggle for Mobile
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.querySelector('.menu-icon');
+        const closeIcon = document.querySelector('.close-icon');
+
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            menuIcon.classList.toggle('hidden');
+            closeIcon.classList.toggle('hidden');
+        });
+
+        // Close menu when a link is clicked
+        const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            });
+        });
+
+        // Smooth scroll already handled by CSS
+    </script>
+</body>
+</html>
